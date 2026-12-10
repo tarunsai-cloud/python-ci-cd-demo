@@ -1,0 +1,27 @@
+
+name: Python CI CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-pipeline:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run Python Tests
+        run: python -m unittest discover -v
+
+      - name: Build Docker Image
+        run: docker build -t python-demo:latest .
